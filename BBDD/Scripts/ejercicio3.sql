@@ -47,3 +47,22 @@ CREATE TABLE Compra (
     CONSTRAINT fk_CompraProveedor FOREIGN KEY(IdProveedor) REFERENCES Proveedor(IdProveedor) ON DELETE CASCADE,
     CONSTRAINT fk_CompraTienda FOREIGN KEY(IdTienda) REFERENCES Tienda(IdTienda) ON DELETE CASCADE    
 );
+
+CREATE TABLE LineaCompra(
+   IdLinComp number(14) NOT NULL,
+   IdCompra number(14) NOT NULL,
+   IdProveedor number(14) NOT NULL,
+   IdTienda number(14) NOT NULL,
+   IdProducto number(14) NOT NULL,
+   Cantidad number(5) DEFAULT 0,
+   IVA number(2) DEFAULT 21,
+   Descuento number(3),
+   PrecioUnitario number(6,2),
+   -- PrecioUnitario- (Precio Unitario * (Descuento/100)) * Cantidad
+   TotalLinea number(6,2),
+   TotalIVALinea number(6,2),
+   CONSTRAINT pk_lineaCompra PRIMARY KEY(IdLinComp, IdCompra, IdProducto),
+   CONSTRAINT fk_compra FOREIGN KEY (IdCompra,IdProveedor,IdTienda) REFERENCES Compra(IdCompra,IdProveedor,IdTienda) ON DELETE CASCADE,
+   CONSTRAINT fk_producto FOREIGN KEY (IdProducto) REFERENCES Producto(IdProducto) ON DELETE CASCADE,
+   CONSTRAINT ck_IVA CHECK (IVA IN (0,4,10,21))
+);
